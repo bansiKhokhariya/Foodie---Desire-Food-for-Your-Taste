@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Desire Food for Your Taste</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FF4500',
+                        'secondary': '#FF8C00',
+                        'tertiary': '#8B7355',
+                        'neutral-10': '#F5F5F5',
+                        'neutral-03': '#E5E5E5',
+                        'neutral-04': '#CCCCCC',
+                        'gray-400': '#9CA3AF',
+                        'gray-500': '#6B7280',
+                        'gray-600': '#4B5563',
+                        'gray-700': '#374151'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Nunito", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE4D6 50%, #ff8c0075 100%)
+        }
+
+        .food-shadow {
+            box-shadow: 0 10px 25px rgba(255, 69, 0, 0.15);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(45deg, #FF4500, #FF6B35);
+        }
+
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #E63E00, #FF4500);
+        }
+        .rotate {
+            transform: rotate(-10deg);
+        }
+    </style>
+</head>
+
+<body class="bg-neutral-10">
+
+    <!-- Navigation -->
+    <nav class="top-0 z-50 relative hero-gradient">
+        <!-- Very light cream shadow for navbar -->
+        <div class="absolute inset-0 transform translate-y-1 -z-10 opacity-70"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="bg-primary text-white p-2 rounded-lg mr-3">
+                        <i class="fas fa-utensils text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-700">Foodie</h1>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Our Menu</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Foods</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">About us</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Contact us</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <button
+                        class="bg-white text-primary border-2 border-primary px-6 py-2 rounded-full hover:bg-primary hover:text-white transition-all">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient relative py-12 lg:py-20">
+        <!-- Very light cream shadow for hero section -->
+        <div
+            class="absolute inset-0 bg-[#FFFBF7] transform translate-x-1 translate-y-1 -z-10 opacity-60 rounded-2xl mx-2">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-6 lg:space-y-8">
+                    <h2 class="text-4xl lg:text-6xl font-bold text-gray-700 text-shadow ">
+                        Desire <span class="bg-secondary text-white px-4 py-2 rounded-full inline-block rotate">Food</span>
+                    </h2>
+                    <h3 class="text-2xl lg:text-3xl font-bold text-gray-700">for Your Taste</h3>
+
+                    <p class="text-gray-600 text-lg max-w-md">
+                        Food is what we eat to stay alive and healthy. It comes in many different forms and flavors,
+                        from fruits and vegetables to meats and grains.
+                    </p>
+
+                    <button
+                        class="btn-gradient text-white px-8 py-4 rounded-full font-semibold hover:transform hover:scale-105 transition-all food-shadow">
+                        Order Now
+                    </button>
+
+                    <!-- Delivery Info -->
+                    <div class="flex items-center space-x-4 mt-8">
+                        <div class="bg-white p-3 rounded-full food-shadow">
+                            <i class="fas fa-rocket text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Delivery</p>
+                            <p class="font-semibold text-gray-700">in 30 mins</p>
+                        </div>
+                    </div>
+
+                    <!-- Chef Info -->
+                    <div class="flex items-center space-x-4">
+                        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=50&h=50&fit=crop&crop=face"
+                            alt="Chef" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold text-gray-700">Ali Ahmad</p>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <i class="fas fa-star text-xs"></i>
+                                    <i class="fas fa-star text-xs"></i>
+                                    <i class="fas fa-star text-xs"></i>
+                                    <i class="fas fa-star text-xs"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.8 (2k)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Image -->
+                <div class="relative">
+                    <div class="p-4 rounded-3xl">
+                        <img src="images/right.png" alt="Delicious Food" class="w-full">
+                    </div>
+
+                    <!-- Location Badge -->
+                    <div class="absolute bottom-4 right-4 bg-white p-3 rounded-xl food-shadow">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            <div>
+                                <p class="text-xs text-gray-600">Location</p>
+                                <p class="text-sm font-semibold">at destination</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Quality Food Features -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center space-y-4 card-hover p-6 rounded-xl shadow-lg">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-award text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-700">Quality Food</h3>
+                    <p class="text-sm text-gray-600">Contrary to popular belief, Lorem Ipsum is not simply random text
+                    </p>
+                    <a href="#" class="text-primary font-semibold text-sm hover:underline">Learn More</a>
+                </div>
+
+                <div class="text-center space-y-4 card-hover p-6 rounded-xl shadow-lg">
+                    <div class="bg-secondary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-shipping-fast text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-700">Quality Food</h3>
+                    <p class="text-sm text-gray-600">Contrary to popular belief, Lorem Ipsum is not simply random text
+                    </p>
+                    <a href="#" class="text-secondary font-semibold text-sm hover:underline">Learn More</a>
+                </div>
+
+                <div class="text-center space-y-4 card-hover p-6 rounded-xl shadow-lg">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-700">Quality Food</h3>
+                    <p class="text-sm text-gray-600">Contrary to popular belief, Lorem Ipsum is not simply random text
+                    </p>
+                    <a href="#" class="text-green-600 font-semibold text-sm hover:underline">Learn More</a>
+                </div>
+
+                <div class="text-center space-y-4 card-hover p-6 rounded-xl shadow-lg">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-mobile-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-700">Quality Food</h3>
+                    <p class="text-sm text-gray-600">Contrary to popular belief, Lorem Ipsum is not simply random text
+                    </p>
+                    <a href="#" class="text-blue-600 font-semibold text-sm hover:underline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12 items-center">
+                <!-- Image -->
+                <div class="order-2 lg:order-1">
+                    <img src="images/image 28.png" alt="Healthy Food"
+                        class="w-full h-80 object-cover rounded-2xl food-shadow">
+                </div>
+
+                <!-- Content -->
+                <div class="order-1 lg:order-2 lg:col-span-2 space-y-8">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-700">Why People Choose us?</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex space-x-4">
+                            <div class="bg-secondary/10 p-3 rounded-xl">
+                                <i class="fas fa-clock text-secondary mt-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-700 mb-2">Convenient and Reliable</h3>
+                                <p class="text-gray-600 text-sm">Whether you dine in, take out, or order delivery, our
+                                    service is convenient, fast, and reliable, making mealtime hassle-free.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <div class="bg-primary/10 p-3 rounded-xl">
+                                <i class="fas fa-utensils text-primary mt-2"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-700 mb-2">Variety of Options</h3>
+                                <p class="text-gray-600 text-sm">From hearty and spicy food, we offer a wide range of
+                                    options to suit every taste and craving.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <div class="bg-tertiary/10 p-3 rounded-xl">
+                                <i class="fas fa-hamburger text-tertiary mt-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-700 mb-2">Eat Burger</h3>
+                                <p class="text-gray-600 text-sm">Indulge in our mouth-watering, perfectly with juicy
+                                    patties and flavorful toppings that make every bite a delicious experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Seller Dishes -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-700 mb-4">
+                    Our best Seller Dishes <span class="text-2xl">🔥🔥</span>
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Our fresh garden salad is a light and refreshing option. It features a mix of crisp lettuce, juicy
+                    tomatoes all tossed in your choice of dressing.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Food Card 1 -->
+                <div class="bg-white rounded-2xl food-shadow card-hover overflow-hidden">
+                    <img src="images/b1.png" alt="Breakfast Food" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-gray-700">Breakfast Food</h3>
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Buy Now</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xl font-bold text-gray-700">$230</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 2 -->
+                <div class="bg-white rounded-2xl food-shadow card-hover overflow-hidden">
+                    <img src="images/b5.png" alt="Health Breakfast" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-gray-700">Health Breakfast</h3>
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Buy Now</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xl font-bold text-gray-700">$230</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 3 -->
+                <div class="bg-white rounded-2xl food-shadow card-hover overflow-hidden">
+                    <img src="images/b2.png" alt="Breakfast Food" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-gray-700">Breakfast Food</h3>
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Buy Now</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xl font-bold text-gray-700">$230</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 4 -->
+                <div class="bg-white rounded-2xl food-shadow card-hover overflow-hidden">
+                    <img src="images/b3.png" alt="Breakfast Food" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-gray-700">Breakfast Food</h3>
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Buy Now</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xl font-bold text-gray-700">$230</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 5 -->
+                <div class="bg-white rounded-2xl food-shadow card-hover overflow-hidden">
+                    <img src="images/b4.png" alt="Breakfast Food" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-gray-700">Breakfast Food</h3>
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Buy Now</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xl font-bold text-gray-700">$230</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card 6 -->
+                <div class="bg-white rounded-2xl food-shadow card-hover overflow-hidden">
+                    <img src="images/b56.png" alt="Breakfast Food" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-gray-700">Breakfast Food</h3>
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Buy Now</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xl font-bold text-gray-700">$230</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Feedback -->
+    <section class="py-16 bg-neutral-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Content -->
+                <div class="space-y-6">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-700">
+                        Customer <span class="text-primary">Feedback</span>
+                    </h2>
+
+                    <p class="text-gray-600 leading-relaxed">
+                        I recently dined at your restaurant and wanted to share my experience. The food was absolutely
+                        delicious, and I was impressed by the freshness of the ingredients. Each dish was prepared to
+                        perfection. The staff was professional, and the service was quick and efficient, and the staff
+                        was incredibly friendly and welcoming.
+                    </p>
+
+                    <div class="flex items-center space-x-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face"
+                            alt="Customer" class="w-15 h-15 rounded-full">
+                        <div>
+                            <h4 class="font-bold text-gray-700">Tayyab Sohail</h4>
+                            <p class="text-sm text-gray-600">UX/UI Designer</p>
+                        </div>
+                    </div>
+
+                    <!-- Rating dots -->
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-primary rounded-full"></div>
+                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Chef Image -->
+                <div class="relative">
+                    <div class=" rounded-3xl p-8">
+                        <img src="images/Chef making ok sign over white background.png" alt="Chef"
+                            class="w-full h-96 object-cover rounded-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-700 mb-4">Join Our Newsletter</h2>
+            <p class="text-gray-600 mb-8">Stay up to date with our special offers and deals</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Your email address"
+                    class="flex-1 px-6 py-3 border border-gray-300 rounded-full focus:outline-none focus:border-primary">
+                <button
+                    class="btn-gradient text-white px-8 py-3 rounded-full font-semibold hover:transform hover:scale-105 transition-all">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-700 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <!-- Logo & Description -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Foodie</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Delicious food delivered to your doorstep</p>
+                </div>
+
+                <!-- Links Sections -->
+                <div>
+                    <h4 class="font-bold mb-4">Product & Service</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white">Services</a></li>
+                        <li><a href="#" class="hover:text-white">Features</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Shop Now</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Pizza</a></li>
+                        <li><a href="#" class="hover:text-white">Burger</a></li>
+                        <li><a href="#" class="hover:text-white">Pasta</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Customer Service</a></li>
+                        <li><a href="#" class="hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Foodie. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle (basic functionality)
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Add loading animation for images
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function () {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
